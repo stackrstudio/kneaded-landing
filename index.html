@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kneaded — Everything your business kneaded.</title>
+<meta name="description" content="The all-in-one business platform built for cottage food makers. Stop paying for 7 apps. Get everything for $39/month." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --pink: #FF0F7B;
+    --ink: #1A1A1A;
+    --white: #FFFFFF;
+    --blue: #0047FF;
+    --gray-50: #F7F7F7;
+    --gray-100: #EEEEEE;
+    --gray-200: #E0E0E0;
+    --gray-400: #999999;
+    --gray-600: #555555;
+    --radius: 14px;
+    --radius-lg: 22px;
+    --max: 1180px;
+    --tx: -0.04em;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 500;
+    letter-spacing: var(--tx);
+    color: var(--ink);
+    background: var(--white);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.45;
+  }
+
+  h1, h2, h3, h4, p, ul, ol { margin: 0; }
+  ul, ol { padding: 0; list-style: none; }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; letter-spacing: var(--tx); cursor: pointer; border: 0; }
+  img { max-width: 100%; display: block; }
+
+  .container {
+    width: 100%;
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* ---------- Announcement bar ---------- */
+  .announce {
+    background: var(--pink);
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: var(--tx);
+    text-align: center;
+    padding: 10px 16px;
+  }
+  .announce .dot {
+    display: inline-block;
+    width: 7px; height: 7px;
+    background: var(--white);
+    border-radius: 50%;
+    margin: 0 8px 1px 0;
+    vertical-align: middle;
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+  .announce strong { font-weight: 800; }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.7); }
+  }
+
+  /* ---------- Navigation ---------- */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: saturate(180%) blur(14px);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    border-bottom: 1px solid var(--gray-100);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: var(--tx);
+  }
+  .logo-mark {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: var(--ink);
+    color: var(--pink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 16px;
+  }
+  .nav-links {
+    display: none;
+    gap: 28px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .nav-links a { color: var(--gray-600); transition: color .15s; }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-cta {
+    background: var(--ink);
+    color: var(--white);
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: transform .15s, background .15s;
+  }
+  .nav-cta:hover { background: var(--pink); transform: translateY(-1px); }
+
+  @media (min-width: 768px) {
+    .nav-links { display: flex; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    padding: 56px 0 72px;
+    background:
+      radial-gradient(800px 400px at 85% 0%, rgba(255,15,123,0.08), transparent 60%),
+      radial-gradient(600px 360px at 10% 100%, rgba(0,71,255,0.06), transparent 60%),
+      var(--white);
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gray-50);
+    color: var(--ink);
+    border: 1px solid var(--gray-100);
+    padding: 6px 12px 6px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 22px;
+  }
+  .pill .pill-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--pink);
+  }
+  .hero h1 {
+    font-size: 40px;
+    line-height: 1.04;
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    margin-bottom: 18px;
+    max-width: 16ch;
+  }
+  .hero h1 .hl {
+    color: var(--pink);
+    position: relative;
+    white-space: nowrap;
+  }
+  .hero .sub {
+    font-size: 17px;
+    color: var(--gray-600);
+    max-width: 52ch;
+    margin-bottom: 30px;
+    line-height: 1.5;
+  }
+  .hero .sub-lead {
+    font-size: 19px;
+    color: var(--ink);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    margin-bottom: 14px;
+  }
+
+  /* Klaviyo form area */
+  .form-card {
+    background: var(--white);
+    border: 1px solid var(--gray-100);
+    border-radius: var(--radius-lg);
+    padding: 22px;
+    box-shadow: 0 24px 60px -28px rgba(26,26,26,0.18);
+    max-width: 560px;
+  }
+  .form-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 10px;
+  }
+  .klaviyo-embed {
+    /* Klaviyo form embed placeholder — replace data-klaviyo-form-id when live */
+  }
+  .klaviyo-fallback {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .klaviyo-fallback input[type="email"] {
+    width: 100%;
+    height: 52px;
+    padding: 0 18px;
+    border-radius: 12px;
+    border: 1px solid var(--gray-200);
+    background: var(--white);
+    font-family: inherit;
+    font-weight: 500;
+    font-size: 16px;
+    letter-spacing: var(--tx);
+    color: var(--ink);
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .klaviyo-fallback input[type="email"]:focus {
+    border-color: var(--ink);
+    box-shadow: 0 0 0 4px rgba(26,26,26,0.06);
+  }
+  .btn-primary {
+    height: 52px;
+    background: var(--pink);
+    color: var(--white);
+    font-weight: 700;
+    font-size: 15px;
+    border-radius: 12px;
+    padding: 0 22px;
+    transition: transform .15s, background .15s, box-shadow .15s;
+    box-shadow: 0 10px 24px -10px rgba(255,15,123,0.55);
+  }
+  .btn-primary:hover { background: #e60a6c; transform: translateY(-1px); }
+  .form-meta {
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--gray-600);
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .form-meta span::before {
+    content: "✓ ";
+    color: var(--pink);
+    font-weight: 700;
+  }
+  .tagline {
+    margin-top: 28px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .tagline em {
+    color: var(--pink);
+    font-style: normal;
+    font-weight: 800;
+  }
+
+  @media (min-width: 640px) {
+    .hero { padding: 80px 0 100px; }
+    .hero h1 { font-size: 56px; }
+    .hero .sub { font-size: 19px; }
+    .hero .sub-lead { font-size: 22px; }
+    .klaviyo-fallback {
+      flex-direction: row;
+      align-items: center;
+    }
+    .klaviyo-fallback input[type="email"] { flex: 1; }
+  }
+  @media (min-width: 1024px) {
+    .hero h1 { font-size: 72px; }
+  }
+
+  /* ---------- Cost comparison ---------- */
+  .compare {
+    background: var(--ink);
+    color: var(--white);
+    padding: 72px 0;
+  }
+  .section-eyebrow {
+    display: inline-block;
+    color: var(--pink);
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 14px;
+  }
+  .compare h2 {
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    max-width: 18ch;
+    margin-bottom: 36px;
+    line-height: 1.05;
+  }
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .compare-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: var(--radius-lg);
+    padding: 26px;
+  }
+  .compare-card.you {
+    background: var(--pink);
+    border-color: var(--pink);
+  }
+  .compare-card h3 {
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 700;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 22px;
+  }
+  .compare-card.you h3 { color: rgba(255,255,255,0.85); }
+  .compare-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .compare-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 15px;
+    padding: 8px 0;
+    border-bottom: 1px dashed rgba(255,255,255,0.1);
+  }
+  .compare-row:last-child { border-bottom: 0; }
+  .compare-row .price { color: rgba(255,255,255,0.7); font-variant-numeric: tabular-nums; }
+  .compare-card.you .compare-row .price { color: rgba(255,255,255,0.9); }
+  .compare-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+  }
+  .compare-total .label {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+    color: rgba(255,255,255,0.7);
+  }
+  .compare-card.you .compare-total .label { color: rgba(255,255,255,0.9); }
+  .compare-total .amt {
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+  }
+  .compare-total .amt small {
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.6);
+    margin-left: 4px;
+  }
+  .compare-card.you .compare-total .amt small { color: rgba(255,255,255,0.8); }
+  .savings {
+    margin-top: 28px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+  }
+  .savings strong { color: var(--white); font-weight: 700; }
+
+  @media (min-width: 768px) {
+    .compare { padding: 100px 0; }
+    .compare h2 { font-size: 48px; }
+    .compare-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+  }
+
+  /* ---------- Features ---------- */
+  .features {
+    padding: 80px 0;
+  }
+  .features h2 {
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 1.05;
+    margin-bottom: 14px;
+    max-width: 18ch;
+  }
+  .features .lede {
+    color: var(--gray-600);
+    font-size: 17px;
+    margin-bottom: 44px;
+    max-width: 52ch;
+  }
+  .feature-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    border-top: 1px solid var(--gray-100);
+  }
+  .feature-item {
+    display: grid;
+    grid-template-columns: 36px 1fr auto;
+    gap: 16px;
+    align-items: center;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--gray-100);
+  }
+  .feature-num {
+    font-size: 12px;
+    color: var(--gray-400);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .feature-body h3 {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin-bottom: 4px;
+  }
+  .feature-body p {
+    font-size: 14px;
+    color: var(--gray-600);
+    line-height: 1.4;
+  }
+  .feature-cost {
+    font-size: 12px;
+    text-align: right;
+    color: var(--gray-400);
+    font-weight: 500;
+    min-width: 80px;
+  }
+  .feature-cost strong {
+    display: block;
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 13px;
+  }
+  .feature-cost s { color: var(--gray-400); }
+
+  @media (min-width: 768px) {
+    .features h2 { font-size: 48px; }
+    .feature-item {
+      grid-template-columns: 60px 2fr 1fr;
+      gap: 30px;
+      padding: 26px 0;
+    }
+    .feature-body h3 { font-size: 22px; }
+    .feature-body p { font-size: 15px; }
+    .feature-cost { font-size: 13px; }
+    .feature-cost strong { font-size: 15px; }
+  }
+
+  /* ---------- Branding showcase ---------- */
+  .branding {
+    background: #FFF0F7;
+    padding: 80px 0;
+    overflow: hidden;
+  }
+  .branding-head {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 48px;
+  }
+  .branding-head h2 {
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 1.04;
+    margin-bottom: 16px;
+  }
+  .branding-head .lede {
+    color: var(--gray-600);
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .store-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 26px;
+    margin-bottom: 44px;
+  }
+  .store-card h3 {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin: 20px 0 6px;
+  }
+  .store-card p {
+    font-size: 14px;
+    color: var(--gray-600);
+    line-height: 1.5;
+  }
+  .store-frame {
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 20px 50px -20px rgba(26,26,26,0.2);
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .store-card:hover .store-frame {
+    transform: translateY(-6px);
+    box-shadow: 0 32px 64px -22px rgba(26,26,26,0.3);
+  }
+  .store-chrome {
+    background: #ECECEC;
+    padding: 10px 12px;
+    display: flex;
+    gap: 6px;
+  }
+  .store-chrome span {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: #CFCFCF;
+  }
+  /* === Card 1 — Sugarcoat: centered minimalist, blush + gold === */
+  .store-sugarcoat .store-frame { background: #FBE9EC; }
+  .sc-body {
+    padding: 48px 28px 44px;
+    text-align: center;
+    color: #4A2A2A;
+    font-family: 'Playfair Display', Georgia, serif;
+    min-height: 380px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .sc-name {
+    font-style: italic;
+    font-weight: 500;
+    font-size: 38px;
+    line-height: 1;
+    letter-spacing: 0;
+    color: #6E3A3A;
+    margin-bottom: 14px;
+  }
+  .sc-eyebrow {
+    font-family: 'Inter', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.32em;
+    font-size: 9px;
+    color: #B08A4A;
+    font-weight: 600;
+    margin-bottom: 36px;
+  }
+  .sc-products { list-style: none; padding: 0; margin: 0; }
+  .sc-products li {
+    padding: 16px 0;
+    border-top: 1px solid rgba(176,138,74,0.45);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .sc-products li:last-child {
+    border-bottom: 1px solid rgba(176,138,74,0.45);
+  }
+  .sc-products .name {
+    font-style: italic;
+    font-weight: 500;
+    font-size: 15px;
+    color: #4A2A2A;
+  }
+  .sc-products .price {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 11px;
+    color: #B08A4A;
+    letter-spacing: 0.14em;
+  }
+
+  /* === Card 2 — Batch & Brew: header image + nav bar + product list === */
+  .store-batch .store-frame { background: var(--white); }
+  .bb-hero {
+    background: #0A0A2E;
+    padding: 38px 22px 32px;
+    text-align: center;
+    position: relative;
+  }
+  .bb-hero::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 3px;
+    background: #8B0000;
+  }
+  .bb-hero-name {
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-weight: 900;
+    font-size: 24px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    line-height: 1;
+  }
+  .bb-hero-tag {
+    color: rgba(255,255,255,0.55);
+    font-family: 'Inter', sans-serif;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.24em;
+    font-weight: 600;
+    margin-top: 8px;
+  }
+  .bb-nav {
+    display: flex;
+    justify-content: space-around;
+    padding: 12px 8px;
+    background: var(--white);
+    border-bottom: 1px solid #E8E8E8;
+    font-family: 'Inter', sans-serif;
+  }
+  .bb-nav a {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: #6A6A6A;
+    padding: 4px 2px;
+    border-bottom: 2px solid transparent;
+    cursor: default;
+  }
+  .bb-nav a.active {
+    color: #8B0000;
+    border-bottom-color: #8B0000;
+  }
+  .bb-content {
+    padding: 20px 22px 22px;
+    background: var(--white);
+  }
+  .bb-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 18px;
+    display: flex;
+    flex-direction: column;
+  }
+  .bb-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 11px 0;
+    border-bottom: 1px solid #F0F0F0;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+  }
+  .bb-list li:last-child { border-bottom: 0; }
+  .bb-list .name {
+    font-weight: 600;
+    color: #1A1A1A;
+    letter-spacing: -0.02em;
+  }
+  .bb-list .price {
+    font-weight: 700;
+    color: #8B0000;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0;
+  }
+  .bb-cta {
+    display: block;
+    text-align: center;
+    background: #0047FF;
+    color: var(--white);
+    padding: 11px 16px;
+    border-radius: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+  }
+
+  /* === Card 3 — The Honey Jar: sidebar menu + featured product === */
+  .store-honey .store-frame { background: #FBF1DD; }
+  .hj-layout {
+    display: grid;
+    grid-template-columns: 44% 1fr;
+    min-height: 380px;
+  }
+  .hj-sidebar {
+    background: #F5A623;
+    color: #4A2E12;
+    padding: 22px 14px 22px 18px;
+    display: flex;
+    flex-direction: column;
+  }
+  .hj-sidebar-name {
+    font-family: 'Caveat', cursive;
+    font-weight: 700;
+    font-size: 30px;
+    line-height: 0.95;
+    color: #4A2E12;
+    margin-bottom: 2px;
+  }
+  .hj-sidebar-sub {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 10px;
+    color: rgba(74,46,18,0.7);
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid rgba(74,46,18,0.3);
+    letter-spacing: 0.02em;
+  }
+  .hj-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .hj-menu li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-family: Georgia, serif;
+  }
+  .hj-menu .name {
+    font-style: italic;
+    font-size: 12px;
+    line-height: 1.2;
+    color: #4A2E12;
+    flex: 1;
+  }
+  .hj-menu .dots {
+    flex: 0 1 auto;
+    border-bottom: 1px dotted rgba(74,46,18,0.4);
+    height: 1px;
+    align-self: flex-end;
+    margin-bottom: 4px;
+    min-width: 8px;
+    flex-grow: 1;
+  }
+  .hj-menu .price {
+    font-family: 'Caveat', cursive;
+    font-weight: 700;
+    font-size: 17px;
+    color: #8B4A0D;
+    line-height: 1;
+  }
+  .hj-feature {
+    background: #FBF1DD;
+    padding: 22px 18px;
+    color: #4A2E12;
+    display: flex;
+    flex-direction: column;
+  }
+  .hj-feature-tag {
+    font-family: 'Inter', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.24em;
+    font-size: 8px;
+    font-weight: 700;
+    color: #8B4A0D;
+    margin-bottom: 12px;
+  }
+  .hj-feature-image {
+    height: 110px;
+    background:
+      radial-gradient(circle at 28% 32%, #F8D78A 0, #E8B968 22%, transparent 45%),
+      radial-gradient(circle at 70% 65%, #C9842A 0, #A56715 28%, transparent 50%),
+      linear-gradient(135deg, #F5A623, #D89A3A);
+    border-radius: 8px;
+    margin-bottom: 14px;
+    box-shadow: inset 0 -8px 16px rgba(74,46,18,0.18);
+  }
+  .hj-feature-name {
+    font-family: 'Caveat', cursive;
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 1;
+    color: #8B4A0D;
+    margin-bottom: 6px;
+  }
+  .hj-feature-desc {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 11px;
+    line-height: 1.4;
+    color: rgba(74,46,18,0.75);
+    margin-bottom: 12px;
+  }
+  .hj-feature-price {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: #4A2E12;
+    margin-top: auto;
+    letter-spacing: -0.02em;
+  }
+
+  .branding-footer {
+    text-align: center;
+    font-size: 16px;
+    color: var(--gray-600);
+    max-width: 52ch;
+    margin: 0 auto 32px;
+    line-height: 1.5;
+  }
+  .branding-footer strong {
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .branding-cta-wrap {
+    text-align: center;
+  }
+  .btn-build {
+    display: inline-block;
+    background: var(--pink);
+    color: var(--white);
+    padding: 18px 30px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: var(--tx);
+    box-shadow: 0 16px 32px -10px rgba(255,15,123,0.55);
+    transition: transform .15s, background .15s;
+  }
+  .btn-build:hover {
+    transform: translateY(-2px);
+    background: #e60a6c;
+  }
+
+  @media (min-width: 768px) {
+    .branding { padding: 100px 0; }
+    .branding-head h2 { font-size: 52px; }
+    .branding-head .lede { font-size: 19px; }
+    .store-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+    }
+    .branding-footer { font-size: 18px; }
+  }
+
+  /* ---------- Pricing ---------- */
+  .pricing {
+    background: var(--gray-50);
+    padding: 80px 0;
+  }
+  .pricing-head {
+    text-align: center;
+    margin-bottom: 44px;
+  }
+  .pricing-head h2 {
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 1.05;
+    margin-bottom: 12px;
+  }
+  .pricing-head p {
+    color: var(--gray-600);
+    font-size: 16px;
+  }
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    max-width: 880px;
+    margin: 0 auto;
+  }
+  .price-card {
+    background: var(--white);
+    border: 1px solid var(--gray-100);
+    border-radius: var(--radius-lg);
+    padding: 32px 26px;
+    position: relative;
+  }
+  .price-card.core {
+    border: 2px solid var(--ink);
+    box-shadow: 0 24px 60px -28px rgba(26,26,26,0.25);
+  }
+  .price-badge {
+    position: absolute;
+    top: -12px;
+    left: 26px;
+    background: var(--pink);
+    color: var(--white);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .price-card h3 {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 4px;
+  }
+  .price-card .desc {
+    font-size: 14px;
+    color: var(--gray-600);
+    margin-bottom: 22px;
+  }
+  .price-amount {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    margin-bottom: 22px;
+  }
+  .price-amount .num {
+    font-size: 56px;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    line-height: 1;
+  }
+  .price-amount .per {
+    font-size: 15px;
+    color: var(--gray-600);
+    font-weight: 500;
+  }
+  .price-features {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+  .price-features li {
+    font-size: 14px;
+    padding-left: 24px;
+    position: relative;
+    color: var(--ink);
+  }
+  .price-features li::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 6px;
+    width: 14px; height: 8px;
+    border-left: 2px solid var(--pink);
+    border-bottom: 2px solid var(--pink);
+    transform: rotate(-45deg);
+  }
+  .price-cta {
+    display: block;
+    width: 100%;
+    text-align: center;
+    background: var(--ink);
+    color: var(--white);
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 15px;
+    transition: background .15s, transform .15s;
+  }
+  .price-card.core .price-cta { background: var(--pink); }
+  .price-cta:hover { transform: translateY(-1px); background: var(--blue); }
+  .price-card.core .price-cta:hover { background: #e60a6c; }
+
+  @media (min-width: 768px) {
+    .pricing { padding: 100px 0; }
+    .pricing-head h2 { font-size: 48px; }
+    .pricing-grid {
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: start;
+    }
+    .price-card { padding: 36px 32px; }
+  }
+
+  /* ---------- FAQ ---------- */
+  .faq {
+    padding: 80px 0;
+  }
+  .faq-head {
+    margin-bottom: 36px;
+  }
+  .faq-head h2 {
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 1.05;
+  }
+  .faq-list {
+    max-width: 760px;
+  }
+  .faq-item {
+    border-top: 1px solid var(--gray-100);
+    padding: 0;
+  }
+  .faq-item:last-child { border-bottom: 1px solid var(--gray-100); }
+  .faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 22px 40px 22px 0;
+    font-weight: 700;
+    font-size: 17px;
+    letter-spacing: -0.03em;
+    position: relative;
+    transition: color .15s;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after {
+    content: "+";
+    position: absolute;
+    right: 4px; top: 50%;
+    transform: translateY(-50%);
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--gray-400);
+    transition: transform .2s, color .15s;
+    line-height: 1;
+  }
+  .faq-item[open] summary::after {
+    content: "−";
+    color: var(--pink);
+  }
+  .faq-item summary:hover { color: var(--pink); }
+  .faq-answer {
+    padding: 0 60px 22px 0;
+    color: var(--gray-600);
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  @media (min-width: 768px) {
+    .faq { padding: 100px 0; }
+    .faq-head h2 { font-size: 48px; }
+    .faq-item summary { font-size: 19px; padding: 26px 50px 26px 0; }
+    .faq-answer { font-size: 16px; }
+  }
+
+  /* ---------- CTA strip ---------- */
+  .cta-strip {
+    background: var(--blue);
+    color: var(--white);
+    padding: 60px 0;
+    text-align: center;
+  }
+  .cta-strip h2 {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    margin-bottom: 8px;
+    line-height: 1.1;
+  }
+  .cta-strip p {
+    color: rgba(255,255,255,0.85);
+    font-size: 16px;
+    margin-bottom: 26px;
+  }
+  .cta-strip .btn-primary {
+    background: var(--white);
+    color: var(--blue);
+    display: inline-block;
+    line-height: 52px;
+    padding: 0 28px;
+    box-shadow: 0 12px 30px -10px rgba(0,0,0,0.3);
+  }
+  .cta-strip .btn-primary:hover { background: var(--ink); color: var(--white); }
+  @media (min-width: 768px) {
+    .cta-strip { padding: 80px 0; }
+    .cta-strip h2 { font-size: 40px; }
+  }
+
+  /* ---------- Footer ---------- */
+  .footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.6);
+    padding: 50px 0 32px;
+    font-size: 14px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    margin-bottom: 36px;
+  }
+  .footer .logo { color: var(--white); margin-bottom: 10px; }
+  .footer-tag {
+    color: rgba(255,255,255,0.5);
+    font-size: 14px;
+    max-width: 32ch;
+  }
+  .footer-col h4 {
+    color: var(--white);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .footer-col a {
+    display: block;
+    padding: 4px 0;
+    color: rgba(255,255,255,0.6);
+    transition: color .15s;
+  }
+  .footer-col a:hover { color: var(--pink); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+  }
+  @media (min-width: 768px) {
+    .footer-grid {
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+    }
+    .footer-bottom {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- 1. Announcement bar -->
+<div class="announce" role="status">
+  <span class="dot" aria-hidden="true"></span>
+  <strong>Founding members only:</strong> Get 30 days free — limited to the first 500 bakers.
+</div>
+
+<!-- 2. Navigation -->
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="#" class="logo" aria-label="Kneaded home">
+      <span class="logo-mark">K</span>
+      Kneaded
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a href="#waitlist" class="nav-cta">Join the waitlist</a>
+  </div>
+</header>
+
+<!-- 3. Hero -->
+<section class="hero">
+  <div class="container">
+    <span class="pill">
+      <span class="pill-dot" aria-hidden="true"></span>
+      Built for cottage food makers
+    </span>
+    <h1>Stop paying for <span class="hl">7 apps</span> to run one food business.</h1>
+    <p class="sub sub-lead">Built by a cottage food maker, for cottage food makers — whether you bake, blend, or bottle.</p>
+    <p class="sub">Orders, customers, invoicing, inventory, recipes, labels, and marketing — all in one place, made for the way home bakers actually work.</p>
+
+    <div id="waitlist" class="form-card">
+      <div class="form-label">Join the waitlist · 30 days free at launch</div>
+
+      <!-- Klaviyo embedded form placeholder.
+           Replace the inner fallback with your live Klaviyo form embed code, e.g.
+           <div class="klaviyo-form-XXXXXX"></div>
+           and add the Klaviyo onsite script before </body>. -->
+      <div class="klaviyo-embed klaviyo-form-UZr2Lb" data-klaviyo-form-id="UZr2Lb">
+        <form class="klaviyo-fallback" action="#" method="post" onsubmit="event.preventDefault();">
+          <input type="email" name="email" placeholder="you@yourbakery.com" required aria-label="Email address" />
+          <button type="submit" class="btn-primary">Get early access</button>
+        </form>
+      </div>
+
+      <div class="form-meta">
+        <span>No card required</span>
+        <span>Founders pricing locked for life</span>
+        <span>Unsubscribe anytime</span>
+      </div>
+    </div>
+
+    <p class="tagline">Everything your business <em>kneaded.</em></p>
+  </div>
+</section>
+
+<!-- 4. Cost comparison -->
+<section class="compare">
+  <div class="container">
+    <span class="section-eyebrow">The math</span>
+    <h2>You're already paying for this. Just in 7 different invoices.</h2>
+
+    <div class="compare-grid">
+      <div class="compare-card">
+        <h3>The typical baker's stack</h3>
+        <ul class="compare-list">
+          <li class="compare-row"><span>Shopify / online store</span><span class="price">$39</span></li>
+          <li class="compare-row"><span>QuickBooks invoicing</span><span class="price">$30–90</span></li>
+          <li class="compare-row"><span>Mailchimp marketing</span><span class="price">$20–30</span></li>
+          <li class="compare-row"><span>Calendly bookings</span><span class="price">$10</span></li>
+          <li class="compare-row"><span>Canva for labels</span><span class="price">$13</span></li>
+          <li class="compare-row"><span>Inventory spreadsheet tool</span><span class="price">$30</span></li>
+          <li class="compare-row"><span>CRM / customer notes</span><span class="price">$28</span></li>
+        </ul>
+        <div class="compare-total">
+          <span class="label">Monthly total</span>
+          <span class="amt">$170–210<small>/mo</small></span>
+        </div>
+      </div>
+
+      <div class="compare-card you">
+        <h3>With Kneaded</h3>
+        <ul class="compare-list">
+          <li class="compare-row"><span>Online store + order forms</span><span class="price">Included</span></li>
+          <li class="compare-row"><span>Invoicing &amp; payments</span><span class="price">Included</span></li>
+          <li class="compare-row"><span>Email &amp; SMS marketing</span><span class="price">Included</span></li>
+          <li class="compare-row"><span>Booking calendar</span><span class="price">Included</span></li>
+          <li class="compare-row"><span>Cottage-compliant labels</span><span class="price">Included</span></li>
+          <li class="compare-row"><span>Recipes &amp; cost tracking</span><span class="price">Included</span></li>
+          <li class="compare-row"><span>Customer CRM</span><span class="price">Included</span></li>
+        </ul>
+        <div class="compare-total">
+          <span class="label">Monthly total</span>
+          <span class="amt">$39<small>/mo</small></span>
+        </div>
+      </div>
+    </div>
+
+    <p class="savings">That's <strong>up to $2,052/year back</strong> in your pocket — plus eight fewer logins, exports, and copy-pastes every Monday morning.</p>
+  </div>
+</section>
+
+<!-- 5. Features -->
+<section class="features" id="features">
+  <div class="container">
+    <span class="section-eyebrow">What's inside</span>
+    <h2>Eight tools, built to talk to each other.</h2>
+    <p class="lede">No more re-typing the same order into three different apps. Everything in Kneaded shares one customer list, one product catalog, and one calendar.</p>
+
+    <ol class="feature-list">
+      <li class="feature-item">
+        <span class="feature-num">01</span>
+        <div class="feature-body">
+          <h3>Online storefront &amp; order forms</h3>
+          <p>Custom-order intake, cake builders, and a checkout flow your customers actually finish.</p>
+        </div>
+        <div class="feature-cost">
+          Typical market<strong>$39<s>/mo</s></strong>
+        </div>
+      </li>
+      <li class="feature-item">
+        <span class="feature-num">02</span>
+        <div class="feature-body">
+          <h3>Customer CRM &amp; order history</h3>
+          <p>See every order, allergy note, and birthday for a customer in one tap. No spreadsheets.</p>
+        </div>
+        <div class="feature-cost">
+          Typical market<strong>$28<s>/mo</s></strong>
+        </div>
+      </li>
+      <li class="feature-item">
+        <span class="feature-num">03</span>
+        <div class="feature-body">
+          <h3>Email &amp; SMS marketing</h3>
+          <p>Pre-built bakery campaigns: holiday pre-orders, abandoned cart, weekly menus.</p>
+        </div>
+        <div class="feature-cost">
+          Typical market<strong>$25<s>/mo</s></strong>
+        </div>
+      </li>
+      <li class="feature-item">
+        <span class="feature-num">04</span>
+        <div class="feature-body">
+          <h3>Invoicing &amp; payments</h3>
+          <p>Send deposits and final invoices. Cards, ACH, Cash App. We don't take a cut.</p>
+        </div>
+        <div class="feature-cost">
+          Typical market<strong>$30<s>/mo</s></strong>
+        </div>
+      </li>
+      <li class="feature-item">
+        <span class="feature-num">05</span>
+        <div class="feature-body">
+          <h3>Inventory &amp; ingredient costing</h3>
+          <p>Know your true cost-per-cookie. Auto-deduct ingredients as orders come in.</p>
+        </div>
+        <div class="feature-cost">
+          Typical market<strong>$30<s>/mo</s></strong>
+        </div>
+      </li>
+      <li class="feature-item">
+        <span class="feature-num">06</span>
+        <div class="feature-body">
+          <h3>Booking &amp; pickup calendar</h3>
+          <p>Cap your week. Set pickup windows. Stop double-booking yourself on Saturdays.</p>
+        </div>
+        <div class="feature-cost">
+          Typical market<strong>$10<s>/mo</s></strong>
+        </div>
+      </li>
+      <li class="feature-item">
+        <span class="feature-num">07</span>
+        <div class="feature-body">
+          <h3>Recipe &amp; batch management</h3>
+          <p>Scale recipes by the order. Track yield. Print prep lists the night before.</p>
+        </div>
+        <div class="feature-cost">
+          Typical market<strong>$13<s>/mo</s></strong>
+        </div>
+      </li>
+      <li class="feature-item">
+        <span class="feature-num">08</span>
+        <div class="feature-body">
+          <h3>Cottage food compliance labels</h3>
+          <p>Auto-generated labels with allergens and your state's required disclosure language.</p>
+        </div>
+        <div class="feature-cost">
+          Typical market<strong>$15<s>/mo</s></strong>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- Branding showcase -->
+<section class="branding">
+  <div class="container">
+    <div class="branding-head">
+      <span class="section-eyebrow">Make it yours</span>
+      <h2>Looks like you hired a designer. Didn't cost like it.</h2>
+      <p class="lede">Kneaded isn't a template builder. It's a full theme builder — the kind of control that used to cost thousands. Your store looks custom-built because it is.</p>
+    </div>
+
+    <div class="store-grid">
+      <article class="store-card store-sugarcoat">
+        <div class="store-frame">
+          <div class="store-chrome"><span></span><span></span><span></span></div>
+          <div class="sc-body">
+            <div class="sc-name">Sugarcoat</div>
+            <div class="sc-eyebrow">Patisserie &amp; Cake</div>
+            <ul class="sc-products">
+              <li><span class="name">Rose petal macarons</span><span class="price">$24</span></li>
+              <li><span class="name">Lemon curd tartlet</span><span class="price">$9</span></li>
+              <li><span class="name">Wedding cake slice</span><span class="price">$12</span></li>
+            </ul>
+          </div>
+        </div>
+        <h3>Sugarcoat Bakery</h3>
+        <p>Centered flow, hairline dividers, italic serif. The breathing room of a fine pastry house.</p>
+      </article>
+
+      <article class="store-card store-batch">
+        <div class="store-frame">
+          <div class="store-chrome"><span></span><span></span><span></span></div>
+          <div class="bb-hero">
+            <div class="bb-hero-name">Batch &amp; Brew</div>
+            <div class="bb-hero-tag">Roasters &amp; Bakery · PDX</div>
+          </div>
+          <nav class="bb-nav" aria-label="Storefront">
+            <a class="active">Menu</a>
+            <a>About</a>
+            <a>Order</a>
+            <a>Contact</a>
+          </nav>
+          <div class="bb-content">
+            <ul class="bb-list">
+              <li><span class="name">Espresso sourdough</span><span class="price">$11</span></li>
+              <li><span class="name">Dirty chai roll</span><span class="price">$6</span></li>
+              <li><span class="name">Cold brew loaf</span><span class="price">$14</span></li>
+            </ul>
+            <a class="bb-cta">Order Online</a>
+          </div>
+        </div>
+        <h3>Batch &amp; Brew</h3>
+        <p>Full-width navy hero, horizontal nav bar, classic product list. Crimson accents, electric-blue CTA. Reads like a real shop site.</p>
+      </article>
+
+      <article class="store-card store-honey">
+        <div class="store-frame">
+          <div class="store-chrome"><span></span><span></span><span></span></div>
+          <div class="hj-layout">
+            <aside class="hj-sidebar">
+              <div class="hj-sidebar-name">The Honey Jar</div>
+              <div class="hj-sidebar-sub">Farmhouse Pantry</div>
+              <ul class="hj-menu">
+                <li><span class="name">Honey wheat scones</span><span class="dots"></span><span class="price">$7</span></li>
+                <li><span class="name">Fig &amp; thyme jam</span><span class="dots"></span><span class="price">$10</span></li>
+                <li><span class="name">Lavender shortbread</span><span class="dots"></span><span class="price">$8</span></li>
+                <li><span class="name">Vanilla bee butter</span><span class="dots"></span><span class="price">$12</span></li>
+              </ul>
+            </aside>
+            <div class="hj-feature">
+              <div class="hj-feature-tag">This week</div>
+              <div class="hj-feature-image" aria-hidden="true"></div>
+              <div class="hj-feature-name">Honey Wheat Scones</div>
+              <div class="hj-feature-desc">Stone-milled flour, wildflower honey, butter folded by hand.</div>
+              <div class="hj-feature-price">$7 · box of six</div>
+            </div>
+          </div>
+        </div>
+        <h3>The Honey Jar</h3>
+        <p>Amber sidebar with a classic menu (dotted leaders, cursive prices) opposite a featured-product panel. Like a restaurant menu reimagined.</p>
+      </article>
+    </div>
+
+    <p class="branding-footer">Same platform. Completely different stores. <strong>That's the point.</strong></p>
+
+    <div class="branding-cta-wrap">
+      <a href="#waitlist" class="btn-build">Build Your Store — Free for 30 Days</a>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Pricing -->
+<section class="pricing" id="pricing">
+  <div class="container">
+    <div class="pricing-head">
+      <span class="section-eyebrow">Pricing</span>
+      <h2>One flat price. No revenue cut.</h2>
+      <p>Founding members lock today's pricing forever.</p>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="price-card core">
+        <span class="price-badge">Everything you need</span>
+        <h3>Kneaded Core</h3>
+        <p class="desc">The full platform. Built for one-baker shops and small home bakeries.</p>
+        <div class="price-amount">
+          <span class="num">$39</span>
+          <span class="per">/month</span>
+        </div>
+        <ul class="price-features">
+          <li>Unlimited orders &amp; customers</li>
+          <li>Online store + custom-order forms</li>
+          <li>Invoicing, payments, deposits</li>
+          <li>Email &amp; SMS marketing</li>
+          <li>Booking calendar &amp; pickup windows</li>
+          <li>Recipe &amp; batch scaling</li>
+          <li>Cottage food compliance labels</li>
+          <li>0% transaction fees from us</li>
+        </ul>
+        <a href="#waitlist" class="price-cta">Join the waitlist · 30 days free</a>
+      </div>
+
+      <div class="price-card">
+        <h3>Inventory Pro</h3>
+        <p class="desc">Add-on for bakers tracking ingredient cost-per-unit and supplier orders.</p>
+        <div class="price-amount">
+          <span class="num">$10</span>
+          <span class="per">/month</span>
+        </div>
+        <ul class="price-features">
+          <li>Real-time ingredient inventory</li>
+          <li>Cost-per-recipe &amp; margin reports</li>
+          <li>Supplier ordering &amp; reorder alerts</li>
+          <li>Waste &amp; yield tracking</li>
+          <li>Stacks on top of Kneaded Core</li>
+        </ul>
+        <a href="#waitlist" class="price-cta">Add at signup</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. FAQ -->
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="faq-head">
+      <span class="section-eyebrow">FAQ</span>
+      <h2>Questions, answered.</h2>
+    </div>
+
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>Does Kneaded take a % of sales?</summary>
+        <div class="faq-answer">
+          Never. $39/month is the whole thing. You keep 100% of every order — we never touch your revenue, and we don't mark up payment processing. Your card processor (Stripe, Square, etc.) charges their standard rate directly to you.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>When does the waitlist open up?</summary>
+        <div class="faq-answer">
+          We're onboarding founding members in waves through summer 2026. Join the waitlist and we'll email you the moment your spot is ready — first 500 sign-ups get 30 days free and founders pricing locked for life.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>What's included in the 30 days free?</summary>
+        <div class="faq-answer">
+          Everything in Kneaded Core, plus the Inventory Pro add-on, with no credit card upfront. If it doesn't replace at least three of the apps you're paying for today, just walk away — no charge, no awkwardness.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Is this only for cottage food bakers, or licensed bakeries too?</summary>
+        <div class="faq-answer">
+          Both. Kneaded is purpose-built for the cottage food rules in all 50 U.S. states (we handle the disclosure labels), but licensed home bakeries, commissary renters, and small storefronts use it just as happily. If you make food from a small kitchen, this is for you.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Can I import my customers and orders from another tool?</summary>
+        <div class="faq-answer">
+          Yes — CSV imports for customers, products, and past orders are built in. We also have one-click importers in beta for Shopify, Square, and HoneyBook, and our team will help you migrate at no extra cost during onboarding.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>What about taxes, payouts, and 1099s?</summary>
+        <div class="faq-answer">
+          Payouts go directly from your processor to your bank — Kneaded never holds your money. We generate year-end revenue reports, expense exports, and Schedule C-friendly summaries so tax time takes an afternoon, not a weekend.
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA strip -->
+<section class="cta-strip">
+  <div class="container">
+    <h2>Stop duct-taping software together.</h2>
+    <p>Be one of the first 500 bakers on Kneaded.</p>
+    <a href="#waitlist" class="btn-primary">Join the waitlist</a>
+  </div>
+</section>
+
+<!-- 8. Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="#" class="logo">
+          <span class="logo-mark">K</span>
+          Kneaded
+        </a>
+        <p class="footer-tag">Everything your business kneaded. The all-in-one platform for cottage food makers.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#waitlist">Join waitlist</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">About</a>
+        <a href="#">Blog</a>
+        <a href="#">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Cookies</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Kneaded, Inc. Made with flour-dusted keyboards.</span>
+      <span>hello@kneaded.app</span>
+    </div>
+  </div>
+</footer>
+
+<script async type="text/javascript" src="https://static.klaviyo.com/onsite/js/klaviyo.js?company_id=UZr2Lb"></script>
+
+</body>
+</html>
