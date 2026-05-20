@@ -206,15 +206,17 @@
     letter-spacing: 0.06em;
     margin-bottom: 10px;
   }
-  .klaviyo-embed {
-    /* Klaviyo form embed placeholder — replace data-klaviyo-form-id when live */
-  }
-  .klaviyo-fallback {
+  .waitlist-form {
     display: flex;
     flex-direction: column;
     gap: 10px;
   }
-  .klaviyo-fallback input[type="email"] {
+  .waitlist-form .form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .waitlist-form input {
     width: 100%;
     height: 52px;
     padding: 0 18px;
@@ -229,9 +231,38 @@
     outline: none;
     transition: border-color .15s, box-shadow .15s;
   }
-  .klaviyo-fallback input[type="email"]:focus {
+  .waitlist-form input:focus {
     border-color: var(--ink);
     box-shadow: 0 0 0 4px rgba(26,26,26,0.06);
+  }
+  .waitlist-form button[type="submit"] {
+    width: 100%;
+  }
+  .waitlist-form button[type="submit"]:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+  }
+  .form-status {
+    display: none;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+  .form-status.visible { display: block; }
+  .form-status-success {
+    background: #E6F9EE;
+    color: #0F5132;
+    border: 1px solid #BFE9CF;
+  }
+  .form-status-error {
+    background: #FDECEC;
+    color: #842029;
+    border: 1px solid #F5C2C7;
   }
   .btn-primary {
     height: 52px;
@@ -275,11 +306,11 @@
     .hero h1 { font-size: 56px; }
     .hero .sub { font-size: 19px; }
     .hero .sub-lead { font-size: 22px; }
-    .klaviyo-fallback {
+    .waitlist-form .form-row {
       flex-direction: row;
       align-items: center;
     }
-    .klaviyo-fallback input[type="email"] { flex: 1; }
+    .waitlist-form .form-row input { flex: 1; }
   }
   @media (min-width: 1024px) {
     .hero h1 { font-size: 72px; }
@@ -382,6 +413,74 @@
     color: rgba(255,255,255,0.6);
   }
   .savings strong { color: var(--white); font-weight: 700; }
+  /* ---------- Extras callout ---------- */
+  .extras {
+    background: var(--ink);
+    color: var(--white);
+    padding: 88px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .extras::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 64px; height: 3px;
+    background: var(--pink);
+  }
+  .extras-inner {
+    text-align: center;
+    max-width: 880px;
+  }
+  .extras-eyebrow {
+    display: inline-block;
+    color: var(--pink);
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    margin-bottom: 22px;
+  }
+  .extras-headline {
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 1.04;
+    margin-bottom: 38px;
+  }
+  .extras-pink { color: var(--pink); }
+  .extras-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 38px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+  .extras-list li {
+    background: rgba(255,15,123,0.10);
+    border: 1px solid rgba(255,15,123,0.32);
+    color: var(--white);
+    padding: 12px 20px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .extras-foot {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.2;
+  }
+  @media (min-width: 768px) {
+    .extras { padding: 120px 0; }
+    .extras-headline { font-size: 52px; }
+    .extras-foot { font-size: 30px; }
+    .extras-list li { font-size: 15px; padding: 14px 24px; }
+  }
 
   @media (min-width: 768px) {
     .compare { padding: 100px 0; }
@@ -1133,7 +1232,7 @@
 <!-- 1. Announcement bar -->
 <div class="announce" role="status">
   <span class="dot" aria-hidden="true"></span>
-  <strong>Founding members only:</strong> Get 30 days free — limited to the first 500 bakers.
+  <strong>Founding members only:</strong> Get 30 days free — limited to the first 500 makers.
 </div>
 
 <!-- 2. Navigation -->
@@ -1161,21 +1260,19 @@
     </span>
     <h1>Stop paying for <span class="hl">7 apps</span> to run one food business.</h1>
     <p class="sub sub-lead">Built by a cottage food maker, for cottage food makers — whether you bake, blend, or bottle.</p>
-    <p class="sub">Orders, customers, invoicing, inventory, recipes, labels, and marketing — all in one place, made for the way home bakers actually work.</p>
+    <p class="sub">Orders, customers, invoicing, inventory, recipes, labels, and marketing — all in one place, made for the way home food makers actually work.</p>
 
     <div id="waitlist" class="form-card">
       <div class="form-label">Join the waitlist · 30 days free at launch</div>
 
-      <!-- Klaviyo embedded form placeholder.
-           Replace the inner fallback with your live Klaviyo form embed code, e.g.
-           <div class="klaviyo-form-XXXXXX"></div>
-           and add the Klaviyo onsite script before </body>. -->
-      <div class="klaviyo-embed klaviyo-form-UZr2Lb" data-klaviyo-form-id="UZr2Lb">
-        <form class="klaviyo-fallback" action="#" method="post" onsubmit="event.preventDefault();">
-          <input type="email" name="email" placeholder="you@yourbakery.com" required aria-label="Email address" />
-          <button type="submit" class="btn-primary">Get early access</button>
-        </form>
-      </div>
+      <form class="waitlist-form" id="waitlist-form" novalidate>
+        <div class="form-row">
+          <input type="text" name="first_name" id="wl-first-name" placeholder="First name" required aria-label="First name" autocomplete="given-name" />
+          <input type="email" name="email" id="wl-email" placeholder="you@yourbusiness.com" required aria-label="Email address" autocomplete="email" />
+        </div>
+        <button type="submit" class="btn-primary">Join the Waitlist — It's Free</button>
+        <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+      </form>
 
       <div class="form-meta">
         <span>No card required</span>
@@ -1192,23 +1289,25 @@
 <section class="compare">
   <div class="container">
     <span class="section-eyebrow">The math</span>
-    <h2>You're already paying for this. Just in 7 different invoices.</h2>
+    <h2>You're already paying for this. Just in 9 different invoices.</h2>
 
     <div class="compare-grid">
       <div class="compare-card">
-        <h3>The typical baker's stack</h3>
+        <h3>The typical maker's stack</h3>
         <ul class="compare-list">
           <li class="compare-row"><span>Shopify / online store</span><span class="price">$39</span></li>
           <li class="compare-row"><span>QuickBooks invoicing</span><span class="price">$30–90</span></li>
           <li class="compare-row"><span>Mailchimp marketing</span><span class="price">$20–30</span></li>
-          <li class="compare-row"><span>Calendly bookings</span><span class="price">$10</span></li>
-          <li class="compare-row"><span>Canva for labels</span><span class="price">$13</span></li>
+          <li class="compare-row"><span>Calendly pickup slots</span><span class="price">$10</span></li>
+          <li class="compare-row"><span>Shipping label tool (e.g. Shippo)</span><span class="price">~$10–20/mo</span></li>
+          <li class="compare-row"><span>Customer review app</span><span class="price">~$15–20/mo</span></li>
+          <li class="compare-row"><span>Website/theme builder</span><span class="price">~$20–30/mo</span></li>
           <li class="compare-row"><span>Inventory spreadsheet tool</span><span class="price">$30</span></li>
           <li class="compare-row"><span>CRM / customer notes</span><span class="price">$28</span></li>
         </ul>
         <div class="compare-total">
           <span class="label">Monthly total</span>
-          <span class="amt">$170–210<small>/mo</small></span>
+          <span class="amt">$180–230<small>/mo</small></span>
         </div>
       </div>
 
@@ -1217,10 +1316,13 @@
         <ul class="compare-list">
           <li class="compare-row"><span>Online store + order forms</span><span class="price">Included</span></li>
           <li class="compare-row"><span>Invoicing &amp; payments</span><span class="price">Included</span></li>
-          <li class="compare-row"><span>Email &amp; SMS marketing</span><span class="price">Included</span></li>
-          <li class="compare-row"><span>Booking calendar</span><span class="price">Included</span></li>
-          <li class="compare-row"><span>Cottage-compliant labels</span><span class="price">Included</span></li>
-          <li class="compare-row"><span>Recipes &amp; cost tracking</span><span class="price">Included</span></li>
+          <li class="compare-row"><span>Email marketing</span><span class="price">Included</span></li>
+          <li class="compare-row"><span>Porch pickup scheduling</span><span class="price">Included</span></li>
+          <li class="compare-row"><span>Shipping label printing</span><span class="price">Included</span></li>
+          <li class="compare-row"><span>Customer reviews &amp; ratings</span><span class="price">Included</span></li>
+          <li class="compare-row"><span>Full theme builder</span><span class="price">Included</span></li>
+          <li class="compare-row"><span>Inventory tracking</span><span class="price">Inventory Pro — +$10/mo</span></li>
+          <li class="compare-row"><span>Basic recipe storage</span><span class="price">Included</span></li>
           <li class="compare-row"><span>Customer CRM</span><span class="price">Included</span></li>
         </ul>
         <div class="compare-total">
@@ -1230,7 +1332,22 @@
       </div>
     </div>
 
-    <p class="savings">That's <strong>up to $2,052/year back</strong> in your pocket — plus eight fewer logins, exports, and copy-pastes every Monday morning.</p>
+    <p class="savings">That's <strong>up to $2,292/year back</strong> in your pocket — plus nine fewer logins, exports, and copy-pastes every Monday morning.</p>
+  </div>
+</section>
+
+<!-- Extras callout -->
+<section class="extras">
+  <div class="container extras-inner">
+    <span class="extras-eyebrow">And that's before…</span>
+    <h2 class="extras-headline">…the features built specifically for <span class="extras-pink">cottage food culture.</span></h2>
+    <ul class="extras-list">
+      <li>Smart delivery fee engine — auto-calculates by radius, zip, or per mile</li>
+      <li>Native drop scheduling — countdown timers + waitlists</li>
+      <li>Built-in shipping zones</li>
+      <li>State-by-state cottage food law guide</li>
+    </ul>
+    <p class="extras-foot">All included. <span class="extras-pink">Still $39.</span></p>
   </div>
 </section>
 
@@ -1238,15 +1355,15 @@
 <section class="features" id="features">
   <div class="container">
     <span class="section-eyebrow">What's inside</span>
-    <h2>Eight tools, built to talk to each other.</h2>
+    <h2>Thirteen tools, built to talk to each other.</h2>
     <p class="lede">No more re-typing the same order into three different apps. Everything in Kneaded shares one customer list, one product catalog, and one calendar.</p>
 
     <ol class="feature-list">
       <li class="feature-item">
         <span class="feature-num">01</span>
         <div class="feature-body">
-          <h3>Online storefront &amp; order forms</h3>
-          <p>Custom-order intake, cake builders, and a checkout flow your customers actually finish.</p>
+          <h3>Your own store, your own URL</h3>
+          <p>Most makers are live same day.</p>
         </div>
         <div class="feature-cost">
           Typical market<strong>$39<s>/mo</s></strong>
@@ -1255,18 +1372,18 @@
       <li class="feature-item">
         <span class="feature-num">02</span>
         <div class="feature-body">
-          <h3>Customer CRM &amp; order history</h3>
-          <p>See every order, allergy note, and birthday for a customer in one tap. No spreadsheets.</p>
+          <h3>Get paid your way</h3>
+          <p>Accept payments your way — cards, Apple Pay, Google Pay, Afterpay, Affirm, and manual options like Cash App, Venmo, and Zelle. Stripe handles cards and digital wallets. Cash App and Venmo use one-tap auto-fill so the amount and order info populate automatically — you just confirm receipt and mark it paid.</p>
         </div>
         <div class="feature-cost">
-          Typical market<strong>$28<s>/mo</s></strong>
+          Typical market<strong>$30<s>/mo</s></strong>
         </div>
       </li>
       <li class="feature-item">
         <span class="feature-num">03</span>
         <div class="feature-body">
-          <h3>Email &amp; SMS marketing</h3>
-          <p>Pre-built bakery campaigns: holiday pre-orders, abandoned cart, weekly menus.</p>
+          <h3>Built-in email marketing</h3>
+          <p>Welcome flows, order updates, broadcasts, abandoned cart recovery.</p>
         </div>
         <div class="feature-cost">
           Typical market<strong>$25<s>/mo</s></strong>
@@ -1275,48 +1392,98 @@
       <li class="feature-item">
         <span class="feature-num">04</span>
         <div class="feature-body">
-          <h3>Invoicing &amp; payments</h3>
-          <p>Send deposits and final invoices. Cards, ACH, Cash App. We don't take a cut.</p>
-        </div>
-        <div class="feature-cost">
-          Typical market<strong>$30<s>/mo</s></strong>
-        </div>
-      </li>
-      <li class="feature-item">
-        <span class="feature-num">05</span>
-        <div class="feature-body">
-          <h3>Inventory &amp; ingredient costing</h3>
-          <p>Know your true cost-per-cookie. Auto-deduct ingredients as orders come in.</p>
-        </div>
-        <div class="feature-cost">
-          Typical market<strong>$30<s>/mo</s></strong>
-        </div>
-      </li>
-      <li class="feature-item">
-        <span class="feature-num">06</span>
-        <div class="feature-body">
-          <h3>Booking &amp; pickup calendar</h3>
-          <p>Cap your week. Set pickup windows. Stop double-booking yourself on Saturdays.</p>
+          <h3>Porch pickup + smart delivery fees</h3>
+          <p>Customers book their slot, delivery charges calculate automatically by radius, zip code, or per mile. You just bake.</p>
         </div>
         <div class="feature-cost">
           Typical market<strong>$10<s>/mo</s></strong>
         </div>
       </li>
       <li class="feature-item">
-        <span class="feature-num">07</span>
+        <span class="feature-num">05</span>
         <div class="feature-body">
-          <h3>Recipe &amp; batch management</h3>
-          <p>Scale recipes by the order. Track yield. Print prep lists the night before.</p>
+          <h3>Limited drop scheduling</h3>
+          <p>Build hype, set a timer, sell out fast.</p>
         </div>
         <div class="feature-cost">
-          Typical market<strong>$13<s>/mo</s></strong>
+          Typical market<strong>$15<s>/mo</s></strong>
+        </div>
+      </li>
+      <li class="feature-item">
+        <span class="feature-num">06</span>
+        <div class="feature-body">
+          <h3>Shipping with zones + label printing</h3>
+          <p>Charge the right rate automatically and print postage without leaving Kneaded.</p>
+        </div>
+        <div class="feature-cost">
+          Typical market<strong>$15<s>/mo</s></strong>
+        </div>
+      </li>
+      <li class="feature-item">
+        <span class="feature-num">07</span>
+        <div class="feature-body">
+          <h3>Expense tracker + tax export</h3>
+          <p>Tax time takes an afternoon, not a weekend.</p>
+        </div>
+        <div class="feature-cost">
+          Typical market<strong>$15<s>/mo</s></strong>
         </div>
       </li>
       <li class="feature-item">
         <span class="feature-num">08</span>
         <div class="feature-body">
-          <h3>Cottage food compliance labels</h3>
-          <p>Auto-generated labels with allergens and your state's required disclosure language.</p>
+          <h3>Customer profiles</h3>
+          <p>Order history, allergies, birthdays, VIP flags, private notes.</p>
+        </div>
+        <div class="feature-cost">
+          Typical market<strong>$28<s>/mo</s></strong>
+        </div>
+      </li>
+      <li class="feature-item">
+        <span class="feature-num">09</span>
+        <div class="feature-body">
+          <h3>Real theme builder</h3>
+          <p>Your store looks custom-built, not copy-pasted.</p>
+        </div>
+        <div class="feature-cost">
+          Typical market<strong>$30<s>/mo</s></strong>
+        </div>
+      </li>
+      <li class="feature-item">
+        <span class="feature-num">10</span>
+        <div class="feature-body">
+          <h3>Customer reviews</h3>
+          <p>Star ratings, maker responses, fully on-brand.</p>
+        </div>
+        <div class="feature-cost">
+          Typical market<strong>$20<s>/mo</s></strong>
+        </div>
+      </li>
+      <li class="feature-item">
+        <span class="feature-num">11</span>
+        <div class="feature-body">
+          <h3>Recipe storage</h3>
+          <p>Keep all your formulas in one place, never lose a recipe.</p>
+        </div>
+        <div class="feature-cost">
+          Typical market<strong>$5<s>/mo</s></strong>
+        </div>
+      </li>
+      <li class="feature-item">
+        <span class="feature-num">12</span>
+        <div class="feature-body">
+          <h3>$0.00 taken from your sales</h3>
+          <p>Ever. Not 1%. Not 0.5%. Zero.</p>
+        </div>
+        <div class="feature-cost">
+          Typical market<strong>2–3%<s>/sale</s></strong>
+        </div>
+      </li>
+      <li class="feature-item">
+        <span class="feature-num">13</span>
+        <div class="feature-body">
+          <h3>Built-in cottage food law guide</h3>
+          <p>Know exactly what you can sell, state by state.</p>
         </div>
         <div class="feature-cost">
           Typical market<strong>$15<s>/mo</s></strong>
@@ -1428,7 +1595,7 @@
       <div class="price-card core">
         <span class="price-badge">Everything you need</span>
         <h3>Kneaded Core</h3>
-        <p class="desc">The full platform. Built for one-baker shops and small home bakeries.</p>
+        <p class="desc">The full platform. Built for solo makers and small home food businesses.</p>
         <div class="price-amount">
           <span class="num">$39</span>
           <span class="per">/month</span>
@@ -1436,11 +1603,19 @@
         <ul class="price-features">
           <li>Unlimited orders &amp; customers</li>
           <li>Online store + custom-order forms</li>
-          <li>Invoicing, payments, deposits</li>
-          <li>Email &amp; SMS marketing</li>
-          <li>Booking calendar &amp; pickup windows</li>
-          <li>Recipe &amp; batch scaling</li>
-          <li>Cottage food compliance labels</li>
+          <li>Invoicing, payments &amp; deposits</li>
+          <li>Cards, Apple Pay, Afterpay &amp; Affirm via Stripe + Cash App &amp; Venmo with one-tap auto-fill</li>
+          <li>Email marketing</li>
+          <li>Porch pickup &amp; delivery windows</li>
+          <li>Shipping zones</li>
+          <li>Shipping label printing via USPS, UPS &amp; FedEx</li>
+          <li>Basic recipe storage</li>
+          <li>Expense tracker</li>
+          <li>Full theme builder</li>
+          <li>Customer reviews &amp; ratings</li>
+          <li>Birthday reminders</li>
+          <li>Abandoned cart recovery</li>
+          <li>Cottage food law guide — state by state</li>
           <li>0% transaction fees from us</li>
         </ul>
         <a href="#waitlist" class="price-cta">Join the waitlist · 30 days free</a>
@@ -1448,16 +1623,16 @@
 
       <div class="price-card">
         <h3>Inventory Pro</h3>
-        <p class="desc">Add-on for bakers tracking ingredient cost-per-unit and supplier orders.</p>
+        <p class="desc">Add-on for makers who want their pantry to track itself — and tell them when it's time to restock.</p>
         <div class="price-amount">
           <span class="num">$10</span>
           <span class="per">/month</span>
         </div>
         <ul class="price-features">
           <li>Real-time ingredient inventory</li>
-          <li>Cost-per-recipe &amp; margin reports</li>
-          <li>Supplier ordering &amp; reorder alerts</li>
-          <li>Waste &amp; yield tracking</li>
+          <li>Auto-deduct ingredients from orders when items are baked</li>
+          <li>Low stock alerts + auto shopping list</li>
+          <li>Recipe ingredient linking</li>
           <li>Stacks on top of Kneaded Core</li>
         </ul>
         <a href="#waitlist" class="price-cta">Add at signup</a>
@@ -1485,35 +1660,49 @@
       <details class="faq-item">
         <summary>When does the waitlist open up?</summary>
         <div class="faq-answer">
-          We're onboarding founding members in waves through summer 2026. Join the waitlist and we'll email you the moment your spot is ready — first 500 sign-ups get 30 days free and founders pricing locked for life.
+          We're onboarding founding members in waves through fall 2026. Join the waitlist and we'll email you the moment your spot is ready — first 500 sign-ups get 30 days free and founders pricing locked for life.
         </div>
       </details>
 
       <details class="faq-item">
-        <summary>What's included in the 30 days free?</summary>
+        <summary>What do I get for joining the waitlist?</summary>
         <div class="faq-answer">
-          Everything in Kneaded Core, plus the Inventory Pro add-on, with no credit card upfront. If it doesn't replace at least three of the apps you're paying for today, just walk away — no charge, no awkwardness.
+          Waitlist members get 30 days free when we launch, founding member pricing locked in forever at $39/month even if the price increases, and early access before we open to the public. Spots are limited — we're onboarding founding members in small batches to make sure every maker gets a great experience from day one.
         </div>
       </details>
 
       <details class="faq-item">
-        <summary>Is this only for cottage food bakers, or licensed bakeries too?</summary>
+        <summary>Is there a contract or cancellation fee?</summary>
         <div class="faq-answer">
-          Both. Kneaded is purpose-built for the cottage food rules in all 50 U.S. states (we handle the disclosure labels), but licensed home bakeries, commissary renters, and small storefronts use it just as happily. If you make food from a small kitchen, this is for you.
+          None. No contracts, no cancellation fees, no fine print. Cancel anytime in one click. We keep you because the product works — not because you're locked in.
         </div>
       </details>
 
       <details class="faq-item">
-        <summary>Can I import my customers and orders from another tool?</summary>
+        <summary>Is Kneaded only for cottage food bakers?</summary>
         <div class="faq-answer">
-          Yes — CSV imports for customers, products, and past orders are built in. We also have one-click importers in beta for Shopify, Square, and HoneyBook, and our team will help you migrate at no extra cost during onboarding.
+          Kneaded is built specifically for cottage food makers — bakers, drink vendors, sweet makers, and small-batch food businesses operating from home. That said, any small independent food or beverage business will feel right at home. If you're running a one-person or small-team food operation and tired of piecing together tools that weren't built for you, Kneaded was made for you.
         </div>
       </details>
 
       <details class="faq-item">
-        <summary>What about taxes, payouts, and 1099s?</summary>
+        <summary>Can I bring my existing customers and products over?</summary>
         <div class="faq-answer">
-          Payouts go directly from your processor to your bank — Kneaded never holds your money. We generate year-end revenue reports, expense exports, and Schedule C-friendly summaries so tax time takes an afternoon, not a weekend.
+          Yes — Kneaded supports CSV imports for your customer list and product catalog so you're not starting from scratch. Our onboarding guide walks you through the process step by step, and our support team is available to help during setup at no extra charge.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>What about taxes and financial reporting?</summary>
+        <div class="faq-answer">
+          Kneaded automatically tracks your income from orders and lets you log expenses with categories built for food businesses. At tax time you can export a clean revenue and expense report formatted to make things easier for you or your accountant. We don't hold your money — payouts go directly from your payment processor to your bank.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Do I need a separate account to print shipping labels?</summary>
+        <div class="faq-answer">
+          No. Shipping label printing is built into Kneaded — powered by Shippo in the background. You get access to discounted USPS, UPS, and FedEx rates directly inside your dashboard. No separate Shippo account needed, no extra software. Postage is purchased through a prepaid shipping balance inside your Kneaded account — top it off anytime, or set it to auto-reload so you never run out mid-order. Just click Print Label on any order and you're done.
         </div>
       </details>
     </div>
@@ -1524,7 +1713,7 @@
 <section class="cta-strip">
   <div class="container">
     <h2>Stop duct-taping software together.</h2>
-    <p>Be one of the first 500 bakers on Kneaded.</p>
+    <p>Be one of the first 500 makers on Kneaded.</p>
     <a href="#waitlist" class="btn-primary">Join the waitlist</a>
   </div>
 </section>
@@ -1561,13 +1750,101 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>&copy; 2026 Kneaded, Inc. Made with flour-dusted keyboards.</span>
-      <span>hello@kneaded.app</span>
+      <span>&copy; 2026 Kneaded.io — A product of Marla Rene Enterprises LLC. All rights reserved.</span>
+      <span>dev@kneaded.io</span>
     </div>
   </div>
 </footer>
 
-<script async type="text/javascript" src="https://static.klaviyo.com/onsite/js/klaviyo.js?company_id=UZr2Lb"></script>
+<script>
+(function () {
+  var form = document.getElementById('waitlist-form');
+  if (!form) return;
+
+  var KLAVIYO_ENDPOINT = 'https://manage.kmail-lists.com/ajax/subscriptions/subscribe';
+  var KLAVIYO_LIST_ID  = 'U7yH6C';
+
+  var statusEl = document.getElementById('form-status');
+  var button   = form.querySelector('button[type="submit"]');
+  var originalButtonText = button.textContent;
+
+  function setStatus(message, kind) {
+    statusEl.textContent = message;
+    statusEl.className = 'form-status visible form-status-' + kind;
+  }
+  function clearStatus() {
+    statusEl.className = 'form-status';
+    statusEl.textContent = '';
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    var firstName = (form.first_name.value || '').trim();
+    var email     = (form.email.value || '').trim();
+
+    if (!firstName || !email) {
+      setStatus('Please enter your name and email.', 'error');
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = 'Adding you…';
+    clearStatus();
+
+    var params = new URLSearchParams();
+    params.append('g', KLAVIYO_LIST_ID);
+    params.append('email', email);
+    params.append('$fields', '$first_name');
+    params.append('$first_name', firstName);
+
+    fetch(KLAVIYO_ENDPOINT, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded'
+      },
+      body: params.toString()
+    })
+      .then(function (res) {
+        if (!res.ok) {
+          throw new Error('HTTP ' + res.status);
+        }
+        return res.json().catch(function () { return null; });
+      })
+      .then(function (body) {
+        if (!body) {
+          throw new Error('Unparseable response');
+        }
+        var data = body.data || {};
+        var errors = body.errors || data.errors;
+        var hasErrors = Array.isArray(errors) && errors.length > 0;
+
+        if (hasErrors) {
+          var first = errors[0];
+          var msg = typeof first === 'string'
+            ? first
+            : (first && (first.detail || first.message || first.error));
+          setStatus(msg || 'Something went wrong — please try again or email us at dev@kneaded.io', 'error');
+          return;
+        }
+
+        if (data.is_subscribed === false || body.success === false) {
+          throw new Error('Subscription not confirmed');
+        }
+
+        setStatus("You're on the list. We'll be in touch soon 🎉", 'success');
+        form.reset();
+      })
+      .catch(function () {
+        setStatus('Something went wrong — please try again or email us at dev@kneaded.io', 'error');
+      })
+      .finally(function () {
+        button.disabled = false;
+        button.textContent = originalButtonText;
+      });
+  });
+})();
+</script>
 
 </body>
 </html>
