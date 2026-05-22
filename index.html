@@ -1798,47 +1798,63 @@
     params.append('$fields', '$first_name');
     params.append('$first_name', firstName);
 
+    var payloadString = params.toString();
+
+    console.group('[Klaviyo] Waitlist submission');
+    console.log('Endpoint:', KLAVIYO_ENDPOINT);
+    console.log('List ID:', KLAVIYO_LIST_ID);
+    console.log('Payload (form-encoded):', payloadString);
+    console.log('Payload (parsed):', {
+      g: KLAVIYO_LIST_ID,
+      email: email,
+      '$fields': '$first_name',
+      '$first_name': firstName
+    });
+
     fetch(KLAVIYO_ENDPOINT, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/x-www-form-urlencoded'
       },
-      body: params.toString()
+      body: payloadString
     })
       .then(function (res) {
+        console.log('Response status:', res.status, res.statusText);
+        console.log('Response ok:', res.ok);
+        var headerDump = {};
+        res.headers.forEach(function (v, k) { headerDump[k] = v; });
+        console.log('Response headers:', headerDump);
+        return res.text().then(function (raw) {
+          console.log('Response body (raw):', raw);
+          var parsed = null;
+          try {
+            parsed = raw ? JSON.parse(raw) : null;
+            console.log('Response body (parsed JSON):', parsed);
+          } catch (parseErr) {
+            console.warn('Response body was not valid JSON:', parseErr);
+          }
+          return { res: res, raw: raw, body: parsed };
+        });
+      })
+      .then(function (result) {
+        var res = result.res;
+
         if (!res.ok) {
+          console.error('[Klaviyo] Non-2xx response — see raw body above.');
           throw new Error('HTTP ' + res.status);
         }
-        return res.json().catch(function () { return null; });
-      })
-      .then(function (body) {
-        if (!body) {
-          throw new Error('Unparseable response');
-        }
-        var data = body.data || {};
-        var errors = body.errors || data.errors;
-        var hasErrors = Array.isArray(errors) && errors.length > 0;
 
-        if (hasErrors) {
-          var first = errors[0];
-          var msg = typeof first === 'string'
-            ? first
-            : (first && (first.detail || first.message || first.error));
-          setStatus(msg || 'Something went wrong — please try again or email us at dev@kneaded.io', 'error');
-          return;
-        }
-
-        if (data.is_subscribed === false || body.success === false) {
-          throw new Error('Subscription not confirmed');
-        }
-
+        console.log('[Klaviyo] Subscription succeeded.');
         setStatus("You're on the list. We'll be in touch soon 🎉", 'success');
         form.reset();
       })
-      .catch(function () {
+      .catch(function (err) {
+        console.error('[Klaviyo] Submission failed:', err);
+        if (err && err.stack) console.error(err.stack);
         setStatus('Something went wrong — please try again or email us at dev@kneaded.io', 'error');
       })
       .finally(function () {
+        console.groupEnd();
         button.disabled = false;
         button.textContent = originalButtonText;
       });
